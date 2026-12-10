@@ -130,7 +130,30 @@ textarea:focus-visible{box-shadow:var(--focus)}
 .q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
 .q.done{border-color:#bcdcc7;background:#f6faf7}
 .q.done .qb,.q.done .why{display:none}
-.q.done .qq{background:none;border-top:0;padding-top:12px}
+.q.done .qq{background:none;border-top:0}
+.q.done .qq.qtop{padding-bottom:0}
+.qq.qtop{background:none;border-top:0;border-radius:0}
+.qq.qtop+.qb{border-top:1px solid var(--line-2)}
+.qn{font-weight:700;color:var(--ink)}
+.yours{font-size:.9375rem;max-width:75ch;margin-bottom:4px}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:24px}
+.how h2{font-size:1rem;font-weight:700;margin-bottom:10px}
+.how ol{margin:0;padding-left:1.4em;display:grid;gap:12px;max-width:80ch}
+.how ol>li{padding-left:4px;color:var(--ink-2)}
+.how ol>li b{color:var(--ink)}
+.how ol>li::marker{font-weight:700;color:var(--green-800)}
+.legend{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.legend li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ib.demo{pointer-events:none;flex:none}
+.how .who{display:inline-flex;margin-left:8px;vertical-align:middle}
+.how .who label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.qbar{margin-bottom:8px;position:sticky;top:0;z-index:3;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line)}
+.qsec{margin-top:28px}
+.qsh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.qsh h2{font-size:1.1875rem;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.qwho{color:var(--ink-2);max-width:75ch;margin:4px 0 14px}
+.finish{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--ink-2)}
+.finish b{color:var(--ink)}
 .alldone{background:var(--ok-bg);color:#17472f;border:1px solid #bcdcc7;border-radius:var(--r);padding:16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .err{color:var(--ask);font-size:.8125rem;font-weight:500;margin-top:6px}
 .qh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line-2);font-size:.8125rem;color:var(--ink-3)}
@@ -330,23 +353,44 @@ function viewGlobal(){
 }
 function viewQuestions(){
   var total=D.questions.length,done=total-D.questions.filter(qOpen).length;
-  var h=navSelect('questions')+'<div class="head"><div><h1>Questions to answer</h1><p>The translations were checked four ways before they reached you. These are the places where someone who knows the language or the business needs to decide. Most take a few seconds.</p></div><div class="who"><label for="who">Your name</label><input id="who" value="'+esc(S.reviewer)+'" autocomplete="name"></div></div>';
-  h+='<div class="steps"><div><b>Answer the questions</b>Say the translation is right, or type what it should be.</div><div><b>Read any page you like</b>Pick a page from the list. Agree lines, change them or leave comments.</div><div><b>Send your review back</b>Press Export review file and email the file it saves.</div></div>';
-  h+='<div class="tools" style="margin-bottom:16px"><span class="count" id="qcount">'+done+' of '+total+' answered</span><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'" aria-label="Questions answered"><i style="width:'+(total?100*done/total:0)+'%"></i></div><span class="grow"></span><div class="seg" role="group" aria-label="Language"><button data-qf="all" aria-pressed="'+(UI.qf==null||UI.qf==='all')+'">All</button>'+LOCS.map(function(l){return '<button data-qf="'+l.code+'" aria-pressed="'+(UI.qf===l.code)+'">'+esc(l.label)+'</button>';}).join('')+'<button data-qf="en" aria-pressed="'+(UI.qf==='en')+'">About the English</button></div><button class="btn sm line" data-qopen="1" aria-pressed="'+!!UI.qopen+'">Still to answer</button></div>';
-  if(total&&done===total)h+='<div class="alldone"><span><b>All '+total+' questions are answered.</b> Export your review file and email it back.</span><button class="btn sm pri" data-export="1">Export review file</button></div>';
-  var list=D.questions.filter(function(q){return (!UI.qf||UI.qf==='all'||q.locale===UI.qf)&&(!UI.qopen||qOpen(q)||UI.qedit===q.qid);});
-  if(total&&!list.length)h+='<div class="grid"><div class="empty">'+(UI.qopen?'Nothing left to answer in this view.':'There are no questions in this view.')+' Choose All to see every question.</div></div>';
-  if(!total)h+='<div class="grid"><div class="empty">There are no open questions. You can still read any page from the list and agree, change or comment on any line.</div></div>';
-  list.forEach(function(q){
-    var isEn=q.locale==='en',loc=isEn?{short:'EN',label:'About the English text',code:'en'}:LOCS.filter(function(l){return l.code===q.locale;})[0],a=S.answers[q.qid]||{},seg=q.seg&&SEG[q.seg]?SEG[q.seg].s:null,p=q.page&&PAGE[q.page];
-    var cur=isEn?q.en:(seg?tgt(seg.id,q.locale):q.chosen);
-    h+='<article class="q'+(a.status?' done':'')+'" id="q-'+q.qid+'"><div class="qh"><span class="flag">'+loc.short+'</span><span>'+esc(loc.label)+'</span>'+(p?'<button class="where" data-go="page/'+p.key+'" data-seg="'+(seg?seg.id:'')+'">'+esc(p.name)+'</button><span>'+esc(isEn?p.en_url:urlOf(p,q.locale))+'</span>':(q.page==='global'?'<button class="where" data-go="global" data-seg="'+(seg?seg.id:'')+'">Menu and footer</button>':'<span>Used across the site</span>'))+(seg?'<span>'+(FIELD[seg.type]||'')+'</span>':'')+'<span class="grow" style="flex:1"></span>'+(a.status==='ok'?'<span class="tag ok">Agreed</span>':a.status==='change'?'<span class="tag edit">'+(isEn?'Answered':'Changed')+'</span>':a.status==='unsure'?'<span class="tag ask">Not sure</span>':'')+'</div>';
-    if(isEn)h+='<div class="qb one"><div><div class="lab">English on the site now</div><div class="txt">'+safe(q.en)+'</div></div></div>';
-    else h+='<div class="qb"><div><div class="lab">English</div><div class="txt en">'+safe(q.en)+'</div></div><div lang="'+q.locale+'"><div class="lab">Our translation</div><div class="txt">'+safe(seg?withLinks(cur,q.locale):cur)+'</div></div></div>';
-    h+='<div class="qq"><p class="ask">'+esc(q.question)+'</p>'+(q.why?'<p class="why">'+esc(q.why)+'</p>':'');
-    if(UI.qedit===q.qid){h+='<label for="qa">'+(isEn?'Type your answer, or the English as it should read':seg?'Type the full text as it should read':'Type what it should say')+'</label><textarea id="qa" rows="3" lang="'+q.locale+'">'+esc(a.text!=null?a.text:(isEn?'':cur))+'</textarea><label for="qc">Comment (optional)</label><textarea id="qc" rows="2">'+esc(a.comment||'')+'</textarea><div class="ans"><button class="btn sm pri" data-qsave="'+q.qid+'">Save answer</button><button class="btn sm line" data-qcancel="1">Cancel</button></div>';}
-    else{h+='<div class="ans"><button class="btn sm line" data-qa="ok" data-q="'+q.qid+'" aria-pressed="'+(a.status==='ok')+'">'+icon('check')+(isEn?'Leave it as it is':'It is right')+'</button><button class="btn sm line" data-qa="change" data-q="'+q.qid+'" aria-pressed="'+(a.status==='change')+'">'+icon('pen')+(isEn?'Answer':'Change it')+'</button><button class="btn sm line" data-qa="unsure" data-q="'+q.qid+'" aria-pressed="'+(a.status==='unsure')+'">I am not sure</button></div>';if(a.comment)h+='<p class="cmt">'+esc(a.comment)+'</p>';}
-    h+='</div></article>';});
+  var GROUPS=LOCS.map(function(l){return {code:l.code,short:l.short,title:l.label+' translation',who:'For someone who reads '+l.label+'. Each card shows the English and our '+l.label+' wording. Tell us whether our wording is right.'};}).concat([{code:'en',short:'EN',title:'The English on your site',who:'No second language needed. In these places the English is unclear or says two different things, so we could not be sure what to translate. Tell us what you meant.'}]);
+  var h=navSelect('questions')+'<div class="head"><div><h1>Questions to answer</h1><p>We need your decision on '+total+' points before the translated pages go live. Read each question and press one of the three buttons under it. Your answers save automatically in this browser, so you can stop and come back.</p></div></div>';
+  h+='<section class="how" aria-label="How to do this review"><h2>How to do this review</h2><ol>'
+    +'<li><b>Tell us who you are.</b> <span class="who"><label for="who">Your name</label><input id="who" value="'+esc(S.reviewer)+'" autocomplete="name" placeholder="Your name"></span></li>'
+    +'<li><b>Answer each question below.</b> There are three buttons:<ul class="legend">'
+      +'<li><span class="ib demo">'+icon('check')+'Yes, this is right</span> Keep our wording as it is.</li>'
+      +'<li><span class="ib demo">'+icon('pen')+'No, change it</span> A box opens. Type the wording you want, then press Save answer.</li>'
+      +'<li><span class="ib demo">Not sure</span> Skip it. We will follow up with you.</li></ul></li>'
+    +'<li><b>If you have time, read the pages.</b> Choose any page from the list to see every line in English, Mexican Spanish and German. This part is optional.</li>'
+    +'<li><b>Send your answers back.</b> Press <b>Export review file</b>. A file is saved to your Downloads folder. Email that file to DOTDW.</li></ol></section>';
+  h+='<div class="tools qbar"><span class="count" id="qcount">'+done+' of '+total+' answered</span><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'" aria-label="Questions answered"><i style="width:'+(total?100*done/total:0)+'%"></i></div><span class="grow"></span><span class="count">Show</span><div class="seg" role="group" aria-label="Which questions to show"><button data-qf="all" aria-pressed="'+(UI.qf==null||UI.qf==='all')+'">All</button>'+GROUPS.map(function(g){return '<button data-qf="'+g.code+'" aria-pressed="'+(UI.qf===g.code)+'">'+(g.code==='en'?'English':esc(g.title.replace(' translation','')))+'</button>';}).join('')+'</div><button class="btn sm line" data-qopen="1" aria-pressed="'+!!UI.qopen+'">Only unanswered</button></div>';
+  if(total&&done===total)h+='<div class="alldone"><span><b>All '+total+' questions are answered. Thank you.</b> Now press Export review file and email the file to DOTDW.</span><button class="btn sm pri" data-export="1">Export review file</button></div>';
+  if(!total)h+='<div class="grid"><div class="empty">There are no questions to answer. You can still read any page from the list and agree, change or comment on any line.</div></div>';
+  var shownAny=false;
+  GROUPS.forEach(function(g){
+    if(UI.qf&&UI.qf!=='all'&&UI.qf!==g.code)return;
+    var all=D.questions.filter(function(q){return q.locale===g.code;});if(!all.length)return;
+    var gdone=all.length-all.filter(qOpen).length,list=all.filter(function(q){return !UI.qopen||qOpen(q)||UI.qedit===q.qid;});
+    if(!list.length)return;shownAny=true;
+    h+='<section class="qsec"><div class="qsh"><h2><span class="flag">'+g.short+'</span>'+esc(g.title)+'</h2><span class="count">'+gdone+' of '+all.length+' answered</span></div><p class="qwho">'+esc(g.who)+'</p>';
+    list.forEach(function(q){
+      var isEn=q.locale==='en',n=all.indexOf(q)+1,a=S.answers[q.qid]||{},seg=q.seg&&SEG[q.seg]?SEG[q.seg].s:null,p=q.page&&PAGE[q.page];
+      var cur=isEn?q.en:(seg?tgt(seg.id,q.locale):q.chosen);
+      var where=p?'<button class="where" data-go="page/'+p.key+'" data-seg="'+(seg?seg.id:'')+'">'+esc(p.name)+' page</button>':(q.page==='global'?'<button class="where" data-go="global" data-seg="'+(seg?seg.id:'')+'">Menu and footer</button>':'<span>Used across the site</span>');
+      h+='<article class="q'+(a.status?' done':'')+'" id="q-'+q.qid+'"><div class="qh"><span class="qn">Question '+n+' of '+all.length+'</span><span>Where it appears: </span>'+where+(seg?'<span>'+(FIELD[seg.type]||'')+'</span>':'')+'<span class="grow" style="flex:1"></span>'+(a.status?'<span class="tag ok">'+icon('check')+'Answered</span>':'<span class="tag ask">Needs your answer</span>')+'</div>';
+      h+='<div class="qq qtop"><p class="ask">'+esc(q.question)+'</p>'+(q.why?'<p class="why">'+esc(q.why)+'</p>':'')+'</div>';
+      if(isEn)h+='<div class="qb one"><div><div class="lab">The English on your site now</div><div class="txt">'+safe(q.en)+'</div></div></div>';
+      else h+='<div class="qb"><div><div class="lab">English</div><div class="txt en">'+safe(q.en)+'</div></div><div lang="'+q.locale+'"><div class="lab">Our '+esc(g.title.replace(' translation',''))+' wording</div><div class="txt">'+safe(seg?withLinks(cur,q.locale):cur)+'</div></div></div>';
+      h+='<div class="qq">';
+      if(UI.qedit===q.qid){h+='<label for="qa">'+(isEn?'Type your answer. If the English should change, type how it should read.':'Type the full wording you want, in '+esc(g.title.replace(' translation',''))+'. Our wording is already in the box so you can edit it.')+'</label><textarea id="qa" rows="3" lang="'+q.locale+'">'+esc(a.text!=null?a.text:(isEn?'':cur))+'</textarea><label for="qc">Anything else we should know? (optional)</label><textarea id="qc" rows="2">'+esc(a.comment||'')+'</textarea><div class="ans"><button class="btn sm pri" data-qsave="'+q.qid+'">Save answer</button><button class="btn sm line" data-qcancel="1">Cancel</button></div>';}
+      else{
+        if(a.status)h+='<p class="yours"><b>Your answer:</b> '+(a.status==='ok'?(isEn?'Leave it as it is.':'It is right. Keep it.'):a.status==='change'?(isEn?'':'Change it to: ')+'<span lang="'+q.locale+'">'+esc(plain(a.text||''))+'</span>':'Not sure. DOTDW will follow up.')+'</p>';
+        h+='<div class="ans">'+(a.status?'<span class="count">Change your answer:</span>':'')+'<button class="btn sm line" data-qa="ok" data-q="'+q.qid+'" aria-pressed="'+(a.status==='ok')+'">'+icon('check')+(isEn?'Leave it as it is':'Yes, this is right')+'</button><button class="btn sm line" data-qa="change" data-q="'+q.qid+'" aria-pressed="'+(a.status==='change')+'">'+icon('pen')+(isEn?'Type an answer':'No, change it')+'</button><button class="btn sm line" data-qa="unsure" data-q="'+q.qid+'" aria-pressed="'+(a.status==='unsure')+'">Not sure</button></div>';
+        if(a.comment)h+='<p class="cmt">'+esc(a.comment)+'</p>';}
+      h+='</div></article>';});
+    h+='</section>';});
+  if(total&&!shownAny)h+='<div class="grid"><div class="empty">'+(UI.qopen?'Nothing left to answer here.':'There are no questions here.')+' Choose All, or switch off Only unanswered, to see every question.</div></div>';
+  if(total&&done<total)h+='<div class="finish"><span><b>Finished for now?</b> You do not have to answer everything in one go. When you are ready, press Export review file and email the file to DOTDW.</span><button class="btn sm pri" data-export="1">Export review file</button></div>';
   return h;
 }
 
