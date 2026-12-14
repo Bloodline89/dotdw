@@ -123,6 +123,16 @@ h1{font:500 20px/1.3 var(--display);margin:8px 0 0;color:var(--soft)}
 .bytable p{color:var(--soft);margin-top:4px}
 .bytable table{border-collapse:collapse;margin-top:14px;width:100%;max-width:720px;font-variant-numeric:tabular-nums}
 .bytable th,.bytable td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}
+.rentfacts dl{margin-top:14px;max-width:720px}
+.rentfacts dl div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rentfacts dt{font-weight:600}.rentfacts dd{margin:0;color:var(--soft)}
+.faq details{max-width:720px;border-bottom:1px solid var(--line);padding:12px 0}
+.faq details:first-of-type{margin-top:10px}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin-top:8px}
+.note blockquote{margin:14px 0 8px;max-width:720px;padding-left:16px;border-left:3px solid var(--line-strong)}
+.note .by{font-size:14px}
+@media(max-width:560px){.rentfacts dl div{grid-template-columns:1fr;gap:2px}}
 .bytable thead th{font-weight:500;color:var(--soft);font-size:14px}
 .facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:500}
 .facts li{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
@@ -399,6 +409,54 @@ body:has(.is-nostock) .answer,body:has(.is-nostock) .bytable,body:has(.is-nostoc
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much does it cost to rent a garage in London?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The 87 garages listed now cost from £80 to £850 a month. 65 of them cost £200 to £249."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which part of London has the cheapest garages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Among the areas with five or more garages, E1 has the lowest price, from £80 a month. It has 14 garages listed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How big is a garage in London?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The most common size is 128 sq ft, which 66 of 87 are. Sizes run from 75 sq ft to 199 sq ft."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I get to my garage at any time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "86 of 87 garages can be reached at any time. Each listing gives its access hours and how you get in."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I rent a garage in London straight away?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "86 of 87 garages are available now. The rest show the date they become free."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -530,6 +588,25 @@ body:has(.is-nostock) .answer,body:has(.is-nostock) .bytable,body:has(.is-nostoc
     <h2 id="bt">Garage prices by area in London</h2>
     <p>Monthly prices for the 87 garages listed now, for areas with five or more garages.</p>
     <table><thead><tr><th scope="col">Area</th><th scope="col">Garages</th><th scope="col">Lowest price</th><th scope="col">Highest price</th><th scope="col">Most common size</th></tr></thead><tbody><tr><th scope="row">SE17</th><td>16</td><td>£106</td><td>£206</td><td>128 sq ft</td></tr><tr><th scope="row">SE5</th><td>16</td><td>£206</td><td>£206</td><td>128 sq ft</td></tr><tr><th scope="row">SE16</th><td>16</td><td>£206</td><td>£206</td><td>128 sq ft</td></tr><tr><th scope="row">E1</th><td>14</td><td>£80</td><td>£170</td><td>125 sq ft</td></tr><tr><th scope="row">SE15</th><td>11</td><td>£206</td><td>£206</td><td>128 sq ft</td></tr><tr><th scope="row">SE1</th><td>6</td><td>£206</td><td>£206</td><td>128 sq ft</td></tr></tbody></table>
+  </section>
+
+  <section class="bytable rentfacts" aria-labelledby="wr">
+    <h2 id="wr">What you can rent in London</h2>
+    <p>Counted from the 87 garages listed on 9 December 2026.</p>
+    <dl><div><dt>Size</dt><dd>66 of 87 are 128 sq ft. The smallest is 75 sq ft and the largest is 199 sq ft.</dd></div><div><dt>Access</dt><dd>86 of 87 can be reached at any time. 84 of 87 use key access. 2 of 87 use fob access.</dd></div><div><dt>Availability</dt><dd>86 of 87 are available now.</dd></div><div><dt>Features</dt><dd>The most common are lockable door (19), lighting (19), CCTV (17), shelving (17), security gates (10).</dd></div></dl>
+  </section>
+
+  <section class="bytable faq" aria-labelledby="fq">
+    <h2 id="fq">Questions about renting a garage in London</h2>
+    <p>The answers are worked out from the garages listed now, so they change when the listings change.</p>
+    <details open><summary>How much does it cost to rent a garage in London?</summary><p>The 87 garages listed now cost from £80 to £850 a month. 65 of them cost £200 to £249.</p></details><details><summary>Which part of London has the cheapest garages?</summary><p>Among the areas with five or more garages, E1 has the lowest price, from £80 a month. It has 14 garages listed.</p></details><details><summary>How big is a garage in London?</summary><p>The most common size is 128 sq ft, which 66 of 87 are. Sizes run from 75 sq ft to 199 sq ft.</p></details><details><summary>Can I get to my garage at any time?</summary><p>86 of 87 garages can be reached at any time. Each listing gives its access hours and how you get in.</p></details><details><summary>Can I rent a garage in London straight away?</summary><p>86 of 87 garages are available now. The rest show the date they become free.</p></details>
+  </section>
+
+  <section class="bytable note" aria-labelledby="ln">
+    <h2 id="ln">Good to know in London</h2>
+    <p class="by">Written by the Stashbee team. This block is written and edited by a person, and it is left off a page that has nothing local to say.</p>
+    <blockquote>The Congestion Charge Zone covers a small area in Central London, roughly bounded by Vauxhall, Marylebone Road, Tower Bridge and Elephant &amp; Castle, while the ULEZ now extends to all 32 London boroughs.</blockquote>
+    <p class="by">Example sentence taken from Stashbee’s current London page.</p>
   </section>
 
   <section class="also" aria-label="More places to look">
