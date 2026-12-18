@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Monthly parking prices in UK cities: map and statistics | Stashbee (prototype)</title>
+<meta name="description" content="What a monthly parking space costs in 34 UK cities, from 3,234 spaces listed on Stashbee. Interactive map, price tables and parking questions answered.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a monthly parking space cost in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "Across 3,234 parking spaces listed on Stashbee on 15 December 2026, the average price was £148 a month. Among the 34 largest cities with at least 5 spaces listed, Brighton was the most expensive at £218 a month and Bradford the cheapest at £65."}}, {"@type": "Question", "name": "How much should I rent my parking space for a month?", "acceptedAnswer": {"@type": "Answer", "text": "Start from what similar spaces near you charge. In London the average listed price is £203 a month, with spaces from £50. Outside London, city averages run from £65 in Bradford to £218 in Brighton. A covered or gated space, CCTV and access at any time support a higher price."}}, {"@type": "Question", "name": "Where is monthly parking cheapest and most expensive?", "acceptedAnswer": {"@type": "Answer", "text": "Of the cities in this guide, the five most expensive are Brighton (£218), London (£203), Edinburgh (£191), Leeds (£166), Reading (£165). The five cheapest are Bradford (£65), Wolverhampton (£66), Derby (£66), Coventry (£75), Nottingham (£97). All figures are average monthly prices."}}, {"@type": "Question", "name": "What's the best long-term parking?", "acceptedAnswer": {"@type": "Answer", "text": "For a month or more, a space rented by the month usually costs less than paying by the day. Look at three things: whether you can get in at any time, how secure it is, and how close it is to where you need to be. Of the spaces counted here, 88% offer access at any time and 31% have CCTV."}}, {"@type": "Question", "name": "Can I buy season parking for 1 month?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Spaces on Stashbee are rented by the month, so one month is the shortest long-term booking. Some hosts also offer hourly booking."}}, {"@type": "Question", "name": "Is it legal to rent out your parking space or driveway?", "acceptedAnswer": {"@type": "Answer", "text": "In most cases yes, if you own the space or your lease allows it. Check your lease, your mortgage terms and your home insurance first, and note that the income may need to be declared for tax. This answer is general information and is to be checked by an editor before it is published."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Average monthly parking prices in UK cities, December 2026", "description": "Average, lowest and highest monthly price of parking spaces listed on Stashbee in 34 UK cities, from 3,234 spaces counted on 15 December 2026.", "creator": {"@type": "Organization", "name": "Stashbee"}, "temporalCoverage": "2026-12-15", "spatialCoverage": "United Kingdom", "variableMeasured": ["Average monthly price", "Lowest monthly price", "Highest monthly price", "Number of spaces"]}</script>
+<style>
+:root{--ink:#1c1e4f;--cream:#faf1ee;--paper:#fffaf8;--coral:#d94a28;--blue:#5381ff;--soft:#5d5f86;--line:#e4d9d5;--panel:#f1e6e2}
+*{box-sizing:border-box}[hidden]{display:none!important}.leaflet-tile{filter:grayscale(1) opacity(.6)}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 "DM Sans",Arial,sans-serif}
+a{color:var(--ink)}h1,h2,h3{font-family:Outfit,Arial,sans-serif;font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.proto{background:var(--ink);color:#fff;font-size:14px;padding:9px 0}.proto b{color:#ffb9a6}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header.top svg{width:132px;height:auto;display:block}
+header.top nav a{font-size:15px;margin-left:22px;text-decoration:none}header.top nav a:hover{text-decoration:underline}
+.hero{padding:34px 0 46px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end}
+.eye{font:500 13px/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin:0 0 18px}
+h1{font-size:clamp(38px,5vw,62px)}h1 em{font-style:normal;color:var(--coral)}
+.hero p{max-width:60ch;margin:16px 0 0}
+.contents{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.contents a{display:flex;gap:18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px}
+.contents a:hover{color:var(--coral)}.contents span{font:500 13px "DM Mono",monospace;color:var(--soft)}
+section{padding:54px 0;border-top:1px solid var(--line)}
+.sec{display:flex;gap:16px;align-items:baseline;margin-bottom:10px}.sec span{font:500 14px "DM Mono",monospace;color:var(--coral)}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:23px;margin:38px 0 8px;font-weight:600}
+.lead{max-width:68ch;margin:8px 0 22px;color:var(--soft)}
+.tag{display:inline-block;font:500 11px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;background:#ffe2d8;color:#8f2d14;border-radius:4px;padding:5px 7px;vertical-align:middle}
+/* map */
+.maprow{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+.controls{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;margin:0 0 14px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:500 14px "DM Sans",sans-serif;background:transparent;color:var(--ink);border:0;padding:9px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible,.rank button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.yr{display:flex;align-items:center;gap:12px;font-size:14px}.yr input{width:190px;accent-color:var(--ink)}.yr output{font:500 16px "DM Mono",monospace;min-width:44px}
+#map{height:620px;border-radius:12px;border:1px solid var(--line);background:#e9eef2;z-index:0}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;max-height:620px}
+.sel h3{margin:0;font-size:28px;font-weight:400}.big{font:300 60px/1 Outfit,sans-serif;margin:8px 0 2px}.big small{font:400 15px "DM Sans",sans-serif;color:var(--soft)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:14px 0 4px;font-size:14px;color:var(--soft)}.kv b{display:block;font:500 17px "DM Mono",monospace;color:var(--ink)}
+.spark{margin-top:10px}.spark svg{width:100%;height:auto;display:block}.spark p{font-size:12.5px;color:var(--soft);margin:4px 0 0}
+.rank{list-style:none;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);overflow:auto;flex:1}
+.rank button{display:grid;grid-template-columns:22px 1fr 60px;gap:8px;align-items:center;width:100%;background:transparent;border:0;padding:5px 4px;font:15px "DM Sans",sans-serif;color:var(--ink);cursor:pointer;text-align:left;border-radius:6px}
+.rank button:hover,.rank button[aria-current=true]{background:var(--panel)}.rank i{font:normal 12px "DM Mono",monospace;color:var(--soft)}.rank b{font:500 15px "DM Mono",monospace;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13.5px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.leaflet-container{font:14px "DM Sans",sans-serif}.leaflet-tooltip{font:500 13px "DM Sans",sans-serif;color:var(--ink);border:0;box-shadow:0 2px 10px rgba(28,30,79,.18)}
+/* stats */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:18px 0 8px}
+.nums div{padding:20px 20px 20px 0}.nums div+div{padding-left:20px;border-left:1px solid var(--line)}
+.nums b{display:block;font:300 50px/1 Outfit,sans-serif}.nums span{display:block;font-size:14.5px;color:var(--soft);margin-top:8px;max-width:24ch}
+.facts{padding-left:20px;max-width:75ch}.facts li{margin:4px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}caption{text-align:left;padding:12px 14px;font-size:14px;color:var(--soft);caption-side:bottom;border-top:1px solid var(--line)}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child>*{border-bottom:0}
+thead th{font:500 12px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:var(--panel)}
+thead th button{all:unset;cursor:pointer}thead th button:hover{color:var(--ink)}thead th[aria-sort] button::after{content:" ↓"}thead th[aria-sort=ascending] button::after{content:" ↑"}
+tbody th{font-weight:500}.num{text-align:right;font-family:"DM Mono",monospace;font-size:14.5px}
+tbody tr.on>*{background:#fff0ea}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;max-width:720px}.chart svg{width:100%;height:auto;display:block}
+.cv{font:500 13px "DM Mono",monospace;fill:#1c1e4f}.cy{font:12px "DM Mono",monospace;fill:#5d5f86}
+.ex{border-left:3px solid var(--coral);background:#fff0ea;padding:12px 16px;border-radius:0 8px 8px 0;max-width:75ch;margin:0 0 20px;font-size:15.5px}
+details{border-bottom:1px solid var(--line);max-width:820px}details:first-of-type{border-top:1px solid var(--ink)}
+summary{cursor:pointer;padding:16px 30px 16px 0;font:600 20px Outfit,sans-serif;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:300 26px Outfit,sans-serif;color:var(--coral)}details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;max-width:68ch}
+footer{border-top:1px solid var(--ink);padding:26px 0 60px;font-size:14px;color:var(--soft)}footer p{max-width:90ch;margin:0 0 8px}
+@media (max-width:900px){.hero,.maprow,.two{grid-template-columns:1fr}.hero{gap:28px}#map{height:440px}.side{max-height:none}.rank{max-height:300px}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-left:0;padding-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}header.top nav{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="proto"><div class="wrap"><b>Prototype.</b> 2026 prices are from parking spaces listed on Stashbee on 15 December 2026. Figures for 2021 to 2025 are examples and are not real data.</div></div>
+<div class="wrap">
+<header class="top"><a href="#top" aria-label="Stashbee"><svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="440"
+   height="120"
+   viewBox="0 0 440 120"
+   fill="none"
+   version="1.1"
+   id="svg19"
+   sodipodi:docname="logo-orange.svg"
+   inkscape:export-filename="/home/npolet/dev/stashbee_branch/public/img/logo-orange.svg.png"
+   inkscape:export-xdpi="180"
+   inkscape:export-ydpi="180"
+   inkscape:version="0.92.5 (2060ec1f9f, 2020-04-08)">
+  <metadata
+     id="metadata23">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  
+  <g
+     clip-path="url(#clip0_431:9007)"
+     id="g12">
+    <path
+       d="M355.998 66.2216C349.173 73.0469 338.117 79.1869 330.61 79.1869C324.707 79.1869 321.043 74.7808 319.248 69.4976C332.36 60.6324 343.029 48.4545 343.029 38.647C343.029 32.7763 339.479 29.9124 334.429 29.9124C319.823 29.9124 311.362 47.3816 311.362 61.9869C311.361 63.5326 311.476 65.0763 311.705 66.6051C303.729 71.6721 295.333 75.0908 288.291 75.0908C284.273 75.0908 281.082 73.6833 279.475 70.8643C292.591 66.5398 300.033 55.4349 300.033 46.019C300.033 41.5313 297.846 37.6923 292.661 37.6923C281.878 37.6923 271.365 54.619 271.365 65.9483C271.365 66.1482 271.365 66.3562 271.385 66.5602C267.726 67.1828 263.999 67.2981 260.309 66.9029C259.962 66.8814 259.615 66.9338 259.291 67.0566C258.966 67.1794 258.672 67.3698 258.426 67.6152C258.181 67.8605 257.99 68.1552 257.868 68.4798C257.745 68.8043 257.693 69.1513 257.714 69.4976C257.714 70.8602 258.53 71.8148 260.035 72.0882C264.35 72.8296 268.751 72.9135 273.09 72.337C275.595 77.147 280.687 81.5082 287.475 81.5082C295.149 81.5082 304.569 78.1832 313.459 73.104C316.478 80.578 322.475 85.7511 329.651 85.7511C340.299 85.7511 352.175 79.1991 359.135 70.8724C362.411 66.907 359.829 62.4193 355.998 66.2216ZM292.661 44.3789C296.528 44.3789 292.575 58.5069 278.414 64.4959C279.402 55.235 288.532 44.3789 292.661 44.3789ZM317.914 61.3056C317.914 49.0216 327.742 36.191 333.747 36.191C339.206 36.191 335.249 47.6549 322.145 58.8496C320.782 60.0205 319.37 61.1587 317.93 62.2561C317.922 61.9379 317.914 61.6034 317.914 61.3056Z"
+       fill="#FF7353"
+       id="path2" />
+    <path
+       d="M212.397 45.1989C206.665 50.6575 198.199 60.8975 191.513 69.2242L215.265 13.3936C217.174 8.90594 212.262 4.52027 207.619 8.61628C186.878 29.1698 168.711 50.0129 157.068 66.5234C152.515 63.6676 148.578 60.6446 148.929 55.8468C149.61 46.2922 160.666 45.8802 163.396 46.4268C168.446 47.3815 169.813 40.8295 165.309 39.3282C155.342 36.4724 142.785 43.1509 141.965 54.7535C141.398 63.1658 147.489 68.1879 153.364 71.9657C142.663 88.3293 139.758 99.2547 149.337 99.2547C158.21 99.2547 169.266 89.5614 169.813 80.9614C170.143 75.9516 166.672 72.7164 162.47 69.9055C171.755 57.3686 185.928 40.4297 203.936 20.9002C200.794 28.2722 181.82 74.1361 180.322 80.2801C179.776 82.6015 180.049 85.4654 183.052 85.4654C185.091 85.4654 186.466 83.6907 188.241 81.6427C195.474 73.0468 205.302 60.3508 211.72 54.0722C210.218 62.1255 204.074 79.1868 199.705 89.8347C199.024 91.744 200.252 93.6574 202.3 93.6574C203.523 93.6574 204.747 92.8415 205.441 91.2096C211.72 78.1056 218.133 58.7189 220.593 48.891C221.527 44.2442 216.901 40.4215 212.397 45.1989ZM163.665 80.8268C163.257 86.1304 154.657 92.9761 151.516 92.9761C148.081 92.9761 150.814 86.4486 158.635 75.2295C161.666 77.1469 163.836 78.8604 163.665 80.8268Z"
+       fill="#FF7353"
+       id="path4" />
+    <path
+       d="M420.155 26.7709C418.646 26.7709 416.72 26.8444 414.525 27.0157C415.494 23.1449 416.009 19.1745 416.059 15.1846C416.059 5.7646 409.78 0.167268 403.228 0.167268C397.362 0.150949 385.347 6.43367 385.347 26.11C385.337 28.6411 385.59 31.1664 386.102 33.6452C379.285 36.8559 374.271 41.4252 374.271 47.814C374.271 55.7286 380.553 60.7792 387.375 60.7792C392.409 60.7792 397.235 57.8214 401.441 53.2032C405.958 55.3165 411.196 56.4139 416.863 56.4139C431.468 56.4139 439.656 49.1766 439.656 40.9886C439.672 33.3229 432.712 26.7709 420.155 26.7709ZM391.214 26.11C391.214 10.546 399.406 6.31536 403.228 6.31536C406.9 6.31536 410.188 8.91004 410.188 15.1887C410.148 19.4033 409.585 23.5967 408.512 27.6725C402.766 28.4012 397.102 29.6674 391.593 31.4544C391.335 29.6847 391.209 27.8984 391.214 26.11ZM392.874 36.6397C393.865 36.3052 394.914 35.991 395.942 35.6973C397.166 38.7693 399.381 41.3721 401.927 43.5017C401.356 44.4401 400.764 45.3417 400.152 46.1943C396.767 43.8692 394.217 40.5206 392.874 36.6397ZM404.538 38.6469C403.13 37.4837 401.963 36.0562 401.103 34.4448C402.963 34.0369 404.848 33.7227 406.712 33.4453C406.068 35.2322 405.338 36.9742 404.546 38.6469H404.538ZM379.876 47.7936C379.882 46.6142 380.195 45.4567 380.786 44.436C382.418 47.9037 385.298 52.1874 388.803 55.0432C388.334 55.1244 387.859 55.1653 387.383 55.1656C382.752 55.1615 379.884 52.7055 379.884 47.7936H379.876ZM394.453 52.3424C390.434 50.2251 386.326 44.1259 385.07 40.2176C385.898 39.6863 386.756 39.2027 387.64 38.7693C389.496 43.406 392.62 47.4258 396.656 50.3679C395.969 51.0738 395.236 51.7335 394.461 52.3424H394.453ZM416.891 50.5229C412.367 50.5229 408.41 49.8946 405.04 48.6666C408.371 43.7355 411.004 38.3675 412.865 32.715C415.516 32.4825 417.993 32.3683 420.139 32.3683C429.828 32.3683 433.516 36.4479 433.516 40.9682C433.532 45.8802 428.775 50.5229 416.879 50.5229H416.891Z"
+       fill="#FF7353"
+       id="path6" />
+    <path
+       d="M251.717 40.8296C249.126 40.8296 243.529 44.0934 235.337 57.075C242.293 37.827 242.293 37.827 255.389 4.52039C256.759 0.289747 250.493 -2.44772 247.886 3.15777C230.278 47.7937 220.303 78.7789 220.303 88.4682C220.303 92.5479 222.625 95.7055 226.855 95.7055C242.007 95.7055 257.975 62.5336 257.975 49.8417C257.987 44.6523 255.531 40.8296 251.717 40.8296ZM227.822 89.5615C220.862 89.5615 243.655 49.295 250.207 49.295C257.171 49.295 238.058 89.5615 227.822 89.5615Z"
+       fill="#FF7353"
+       id="path8" />
+    <path
+       d="M137.457 15.5761C121.697 18.485 108.899 21.1449 97.6188 23.76C98.3668 22.2151 99.0467 20.6703 99.6587 19.1255C101.291 15.4537 98.4348 14.3481 97.064 14.3481C95.4321 14.3481 93.9267 15.5721 92.8333 17.4895C91.9807 18.999 91.0424 20.6798 90.0347 22.5034C89.3248 23.7192 88.6027 24.9159 87.8684 26.0936C76.8287 28.8229 66.9477 31.5644 56.5241 34.5508C53.9294 35.3667 52.8524 37.1455 52.8524 38.7814C52.8524 40.5561 54.215 42.1961 56.263 41.6372C65.0139 39.0262 73.3977 36.6477 82.373 34.2937C67.7963 54.6106 49.9517 69.3546 35.5219 81.1286C25.0942 71.7453 7.64534 64.2101 7.64534 57.8744C7.64534 48.589 26.8892 34.5304 33.7146 34.5304C35.6279 34.5304 36.0359 36.9782 36.0359 42.7224C36.0359 45.0397 37.2598 46.5451 39.2997 46.5451C40.6664 46.5451 42.7144 45.7291 42.7144 42.9957C42.7266 31.0055 39.981 26.7708 35.0853 26.7708C22.2547 26.7708 0 45.6067 0 56.8014C0 68.4652 20.325 76.5267 30.5038 85.2328C18.0281 95.4891 9.14666 103.489 9.14666 111.265C9.14666 116.455 12.9693 120 17.3346 120C26.8892 120 43.1346 107.443 43.1346 94.204C43.1346 91.4951 42.0942 88.9004 40.3726 86.4526C50.4658 77.8159 62.3009 67.633 72.9489 56.6708C64.4673 76.2534 59.6369 94.4896 71.1172 94.4896C79.2969 94.4896 89.949 83.401 100.385 71.7739C100.181 72.7346 100.07 73.7128 100.054 74.6949C100.054 79.1826 102.376 83.1603 106.88 83.1603C113.297 83.1603 118.756 77.9709 122.17 74.2869C121.762 78.3666 121.762 88.7535 123.802 92.0295C125.169 94.3509 129.946 93.6614 129.538 90.1202C128.853 83.8416 125.577 75.2416 135.544 51.8976C136.36 49.7884 136.735 48.1035 136.441 46.8551C135.952 43.2609 132.211 42.0696 129.538 42.0696C123.529 42.0696 116.977 43.983 105.374 57.087C91.1811 73.059 77.3917 87.2522 73.4344 87.2522C66.7927 87.2522 78.2892 59.596 90.8792 35.2321C91.6951 34.0245 92.4893 32.8128 93.2617 31.5971C105.55 28.623 119.49 25.5999 137.18 22.1404C140.035 21.3244 141.002 19.6925 141.002 18.3218C140.998 17.8902 140.897 17.4652 140.705 17.0786C140.513 16.6919 140.236 16.3538 139.895 16.0896C139.554 15.8253 139.157 15.6418 138.735 15.5529C138.313 15.464 137.876 15.4719 137.457 15.5761ZM36.1746 94.3386C36.1746 102.804 23.6132 113.04 17.8813 113.04C16.6574 113.04 16.2494 112.493 16.2494 111.131C16.2494 107.524 24.1966 100.336 35.2812 90.8138C35.8514 91.9024 36.1574 93.1099 36.1746 94.3386ZM108.385 75.9107C107.43 75.9107 106.884 75.0947 106.884 73.8708C106.884 64.4549 119.853 47.8016 126.952 47.8016C128.041 47.8016 128.726 48.4829 128.726 49.7109C128.722 56.8014 116.026 75.9107 108.381 75.9107H108.385Z"
+       fill="#FF7353"
+       id="path10" />
+  </g>
+  
+</svg>
+</a><nav><a href="#map-section">Map</a><a href="#stats">Statistics</a><a href="#change">2021 to 2026</a><a href="#faqs">FAQs</a></nav></header>
+
+<div class="hero" id="top">
+  <div>
+    <p class="eye">UK parking price index · December 2026</p>
+    <h1>A stats-driven guide: <em>what does monthly parking cost in the UK?</em></h1>
+    <p>A monthly parking space costs <b>£148</b> on average across the 3,234 spaces listed on Stashbee. The price depends heavily on the city: Brighton is the most expensive of the 34 cities in this guide at £218 a month, and Bradford is the cheapest at £65.</p>
+    <p>Use the map to compare cities, read the tables for the full figures, and see the questions drivers ask most about renting a space.</p>
+  </div>
+  <ol class="contents">
+    <li><a href="#map-section"><span>01</span>Parking price map</a></li>
+    <li><a href="#stats"><span>02</span>A statistical look at parking prices in the UK</a></li>
+    <li><a href="#change"><span>03</span>How parking prices have changed, 2021 to 2026</a></li>
+    <li><a href="#faqs"><span>04</span>Parking FAQs</a></li>
+  </ol>
+</div>
+
+<section id="map-section">
+  <div class="sec"><span>01</span><h2>Parking price map</h2></div>
+  <p class="lead">Each circle is a city. The darker the circle, the higher the average monthly price. The larger the circle, the more spaces are listed. Choose a city on the map or in the list.</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="What the map shows"><button id="m-price" aria-pressed="true">Average monthly price</button><button id="m-change" aria-pressed="false">Change since 2021 (example)</button></div>
+    <label class="yr">Year <input id="year" type="range" min="2021" max="2026" step="1" value="2026"> <output id="yearout">2026</output> <span class="tag" id="yeartag" hidden>Example</span></label>
+  </div>
+  <div class="maprow">
+    <div><div id="map" role="application" aria-label="Map of average monthly parking prices in UK cities"></div>
+      <div class="legend" id="legend"></div></div>
+    <aside class="side" aria-live="polite">
+      <div class="sel" id="sel"></div>
+      <ol class="rank" id="rank"></ol>
+    </aside>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="sec"><span>02</span><h2>A statistical look at parking prices in the UK</h2></div>
+  <p class="lead">Every figure in this section is from parking spaces listed on Stashbee on 15 December 2026. A price is the monthly price shown on the listing, VAT included.</p>
+  <div class="nums">
+    <div><b>£148</b><span>average monthly price of a parking space</span></div>
+    <div><b>3,234</b><span>parking spaces counted</span></div>
+    <div><b>£218</b><span>average in Brighton, the most expensive city</span></div>
+    <div><b>£65</b><span>average in Bradford, the cheapest city</span></div>
+  </div>
+  <h3>Monthly parking prices in the largest cities</h3>
+  <ul class="facts"><li>Monthly parking in London costs £203 on average, from £50 to £3,595, across 835 spaces.</li><li>Monthly parking in Manchester costs £131 on average, from £40 to £474, across 68 spaces.</li><li>Monthly parking in Birmingham costs £107 on average, from £50 to £267, across 61 spaces.</li><li>Monthly parking in Bristol costs £125 on average, from £40 to £331, across 51 spaces.</li><li>Monthly parking in Luton costs £140 on average, from £40 to £431, across 33 spaces.</li><li>Monthly parking in Reading costs £165 on average, from £58 to £1,316, across 31 spaces.</li><li>Monthly parking in Southampton costs £121 on average, from £76 to £397, across 30 spaces.</li><li>Monthly parking in Nottingham costs £97 on average, from £40 to £211, across 30 spaces.</li></ul>
+  <h3>Average monthly parking price by city</h3>
+  <div class="tw"><table id="citytable">
+    <caption>34 UK cities with at least 5 parking spaces listed. Choose a column heading to sort. Not shown because fewer than 5 spaces were listed: Belfast, Hull, Dundee, Swansea, Sunderland, Stoke-on-Trent.</caption>
+    <thead><tr><th class="num">Rank</th><th><button data-k="city">City</button></th><th class="num" aria-sort="descending"><button data-k="avg">Average a month</button></th><th class="num"><button data-k="low">Lowest</button></th><th class="num"><button data-k="high">Highest</button></th><th class="num"><button data-k="n">Spaces listed</button></th><th class="num"><button data-k="anytime">Access at any time</button></th><th class="num"><button data-k="cctv">With CCTV</button></th></tr></thead>
+    <tbody>
+<tr data-city="Brighton"><td class=num>1</td><th scope=row>Brighton</th><td class=num>£218</td><td class=num>£83</td><td class=num>£369</td><td class=num>7</td><td class=num>100%</td><td class=num>57%</td></tr>
+<tr data-city="London"><td class=num>2</td><th scope=row>London</th><td class=num>£203</td><td class=num>£50</td><td class=num>£3,595</td><td class=num>835</td><td class=num>91%</td><td class=num>37%</td></tr>
+<tr data-city="Edinburgh"><td class=num>3</td><th scope=row>Edinburgh</th><td class=num>£191</td><td class=num>£60</td><td class=num>£370</td><td class=num>7</td><td class=num>86%</td><td class=num>43%</td></tr>
+<tr data-city="Leeds"><td class=num>4</td><th scope=row>Leeds</th><td class=num>£166</td><td class=num>£40</td><td class=num>£320</td><td class=num>10</td><td class=num>80%</td><td class=num>70%</td></tr>
+<tr data-city="Reading"><td class=num>5</td><th scope=row>Reading</th><td class=num>£165</td><td class=num>£58</td><td class=num>£1,316</td><td class=num>31</td><td class=num>84%</td><td class=num>52%</td></tr>
+<tr data-city="Glasgow"><td class=num>6</td><th scope=row>Glasgow</th><td class=num>£162</td><td class=num>£40</td><td class=num>£330</td><td class=num>15</td><td class=num>100%</td><td class=num>60%</td></tr>
+<tr data-city="Sheffield"><td class=num>7</td><th scope=row>Sheffield</th><td class=num>£143</td><td class=num>£40</td><td class=num>£279</td><td class=num>18</td><td class=num>72%</td><td class=num>56%</td></tr>
+<tr data-city="Luton"><td class=num>8</td><th scope=row>Luton</th><td class=num>£140</td><td class=num>£40</td><td class=num>£431</td><td class=num>33</td><td class=num>94%</td><td class=num>30%</td></tr>
+<tr data-city="Liverpool"><td class=num>9</td><th scope=row>Liverpool</th><td class=num>£139</td><td class=num>£40</td><td class=num>£290</td><td class=num>20</td><td class=num>85%</td><td class=num>55%</td></tr>
+<tr data-city="York"><td class=num>10</td><th scope=row>York</th><td class=num>£138</td><td class=num>£66</td><td class=num>£264</td><td class=num>11</td><td class=num>73%</td><td class=num>27%</td></tr>
+<tr data-city="Northampton"><td class=num>11</td><th scope=row>Northampton</th><td class=num>£138</td><td class=num>£55</td><td class=num>£332</td><td class=num>10</td><td class=num>100%</td><td class=num>30%</td></tr>
+<tr data-city="Milton Keynes"><td class=num>12</td><th scope=row>Milton Keynes</th><td class=num>£136</td><td class=num>£40</td><td class=num>£711</td><td class=num>18</td><td class=num>89%</td><td class=num>28%</td></tr>
+<tr data-city="Manchester"><td class=num>13</td><th scope=row>Manchester</th><td class=num>£131</td><td class=num>£40</td><td class=num>£474</td><td class=num>68</td><td class=num>93%</td><td class=num>46%</td></tr>
+<tr data-city="Peterborough"><td class=num>14</td><th scope=row>Peterborough</th><td class=num>£129</td><td class=num>£55</td><td class=num>£329</td><td class=num>17</td><td class=num>76%</td><td class=num>35%</td></tr>
+<tr data-city="Bristol"><td class=num>15</td><th scope=row>Bristol</th><td class=num>£125</td><td class=num>£40</td><td class=num>£331</td><td class=num>51</td><td class=num>88%</td><td class=num>14%</td></tr>
+<tr data-city="Cambridge"><td class=num>16</td><th scope=row>Cambridge</th><td class=num>£123</td><td class=num>£50</td><td class=num>£237</td><td class=num>17</td><td class=num>82%</td><td class=num>29%</td></tr>
+<tr data-city="Southampton"><td class=num>17</td><th scope=row>Southampton</th><td class=num>£121</td><td class=num>£76</td><td class=num>£397</td><td class=num>30</td><td class=num>90%</td><td class=num>37%</td></tr>
+<tr data-city="Plymouth"><td class=num>18</td><th scope=row>Plymouth</th><td class=num>£121</td><td class=num>£40</td><td class=num>£289</td><td class=num>6</td><td class=num>83%</td><td class=num>0%</td></tr>
+<tr data-city="Bournemouth"><td class=num>19</td><th scope=row>Bournemouth</th><td class=num>£120</td><td class=num>£53</td><td class=num>£263</td><td class=num>16</td><td class=num>81%</td><td class=num>19%</td></tr>
+<tr data-city="Oxford"><td class=num>20</td><th scope=row>Oxford</th><td class=num>£116</td><td class=num>£40</td><td class=num>£184</td><td class=num>12</td><td class=num>83%</td><td class=num>42%</td></tr>
+<tr data-city="Preston"><td class=num>21</td><th scope=row>Preston</th><td class=num>£115</td><td class=num>£20</td><td class=num>£395</td><td class=num>15</td><td class=num>93%</td><td class=num>33%</td></tr>
+<tr data-city="Newcastle"><td class=num>22</td><th scope=row>Newcastle</th><td class=num>£114</td><td class=num>£50</td><td class=num>£197</td><td class=num>15</td><td class=num>100%</td><td class=num>40%</td></tr>
+<tr data-city="Aberdeen"><td class=num>23</td><th scope=row>Aberdeen</th><td class=num>£108</td><td class=num>£39</td><td class=num>£198</td><td class=num>11</td><td class=num>91%</td><td class=num>27%</td></tr>
+<tr data-city="Birmingham"><td class=num>24</td><th scope=row>Birmingham</th><td class=num>£107</td><td class=num>£50</td><td class=num>£267</td><td class=num>61</td><td class=num>92%</td><td class=num>46%</td></tr>
+<tr data-city="Cardiff"><td class=num>25</td><th scope=row>Cardiff</th><td class=num>£105</td><td class=num>£40</td><td class=num>£332</td><td class=num>9</td><td class=num>56%</td><td class=num>22%</td></tr>
+<tr data-city="Swindon"><td class=num>26</td><th scope=row>Swindon</th><td class=num>£101</td><td class=num>£40</td><td class=num>£197</td><td class=num>9</td><td class=num>89%</td><td class=num>33%</td></tr>
+<tr data-city="Leicester"><td class=num>27</td><th scope=row>Leicester</th><td class=num>£100</td><td class=num>£40</td><td class=num>£285</td><td class=num>9</td><td class=num>100%</td><td class=num>67%</td></tr>
+<tr data-city="Portsmouth"><td class=num>28</td><th scope=row>Portsmouth</th><td class=num>£99</td><td class=num>£79</td><td class=num>£125</td><td class=num>5</td><td class=num>80%</td><td class=num>20%</td></tr>
+<tr data-city="Norwich"><td class=num>29</td><th scope=row>Norwich</th><td class=num>£99</td><td class=num>£20</td><td class=num>£184</td><td class=num>10</td><td class=num>80%</td><td class=num>10%</td></tr>
+<tr data-city="Nottingham"><td class=num>30</td><th scope=row>Nottingham</th><td class=num>£97</td><td class=num>£40</td><td class=num>£211</td><td class=num>30</td><td class=num>83%</td><td class=num>37%</td></tr>
+<tr data-city="Coventry"><td class=num>31</td><th scope=row>Coventry</th><td class=num>£75</td><td class=num>£54</td><td class=num>£108</td><td class=num>12</td><td class=num>100%</td><td class=num>0%</td></tr>
+<tr data-city="Derby"><td class=num>32</td><th scope=row>Derby</th><td class=num>£66</td><td class=num>£25</td><td class=num>£132</td><td class=num>12</td><td class=num>75%</td><td class=num>8%</td></tr>
+<tr data-city="Wolverhampton"><td class=num>33</td><th scope=row>Wolverhampton</th><td class=num>£66</td><td class=num>£40</td><td class=num>£127</td><td class=num>6</td><td class=num>83%</td><td class=num>17%</td></tr>
+<tr data-city="Bradford"><td class=num>34</td><th scope=row>Bradford</th><td class=num>£65</td><td class=num>£40</td><td class=num>£81</td><td class=num>5</td><td class=num>100%</td><td class=num>60%</td></tr>
+    </tbody></table></div>
+  <div class="two">
+    <div><h3>Parking spaces and garages</h3>
+      <div class="tw"><table><thead><tr><th>Type of space</th><th class="num">Spaces listed</th><th class="num">Average a month</th></tr></thead><tbody><tr><th scope=row>Parking space</th><td class=num>2,686</td><td class=num>£140</td></tr><tr><th scope=row>Garage used for parking</th><td class=num>548</td><td class=num>£189</td></tr></tbody></table></div></div>
+    <div><h3>What the spaces offer</h3>
+      <div class="tw"><table><thead><tr><th>Feature</th><th class="num">Spaces</th><th class="num">Share of all spaces</th></tr></thead><tbody><tr><th scope=row>CCTV</th><td class=num>995</td><td class=num>31%</td></tr><tr><th scope=row>Access at any time</th><td class=num>2,851</td><td class=num>88%</td></tr><tr><th scope=row>Security lighting</th><td class=num>743</td><td class=num>23%</td></tr><tr><th scope=row>Large enough for a 4x4 or people carrier</th><td class=num>1,350</td><td class=num>42%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>Other towns with 15 or more spaces listed</h3>
+  <div class="tw"><table>
+    <caption>20 towns, most spaces first. Many are in and around London.</caption>
+    <thead><tr><th>Town</th><th class="num">Average a month</th><th class="num">Lowest</th><th class="num">Highest</th><th class="num">Spaces listed</th><th class="num">Access at any time</th><th class="num">With CCTV</th></tr></thead>
+    <tbody>
+<tr data-city="Ilford"><th scope=row>Ilford</th><td class=num>£137</td><td class=num>£65</td><td class=num>£658</td><td class=num>90</td><td class=num>83%</td><td class=num>37%</td></tr>
+<tr data-city="Wembley"><th scope=row>Wembley</th><td class=num>£257</td><td class=num>£73</td><td class=num>£999</td><td class=num>49</td><td class=num>88%</td><td class=num>41%</td></tr>
+<tr data-city="Enfield"><th scope=row>Enfield</th><td class=num>£185</td><td class=num>£67</td><td class=num>£1,122</td><td class=num>45</td><td class=num>93%</td><td class=num>11%</td></tr>
+<tr data-city="Dagenham"><th scope=row>Dagenham</th><td class=num>£144</td><td class=num>£79</td><td class=num>£457</td><td class=num>40</td><td class=num>85%</td><td class=num>30%</td></tr>
+<tr data-city="Hounslow"><th scope=row>Hounslow</th><td class=num>£151</td><td class=num>£92</td><td class=num>£329</td><td class=num>37</td><td class=num>95%</td><td class=num>38%</td></tr>
+<tr data-city="Croydon"><th scope=row>Croydon</th><td class=num>£140</td><td class=num>£53</td><td class=num>£273</td><td class=num>34</td><td class=num>85%</td><td class=num>44%</td></tr>
+<tr data-city="Romford"><th scope=row>Romford</th><td class=num>£115</td><td class=num>£60</td><td class=num>£199</td><td class=num>33</td><td class=num>79%</td><td class=num>30%</td></tr>
+<tr data-city="Bromley"><th scope=row>Bromley</th><td class=num>£112</td><td class=num>£83</td><td class=num>£202</td><td class=num>29</td><td class=num>90%</td><td class=num>31%</td></tr>
+<tr data-city="Hayes"><th scope=row>Hayes</th><td class=num>£161</td><td class=num>£82</td><td class=num>£658</td><td class=num>29</td><td class=num>86%</td><td class=num>48%</td></tr>
+<tr data-city="Oldham"><th scope=row>Oldham</th><td class=num>£108</td><td class=num>£65</td><td class=num>£186</td><td class=num>26</td><td class=num>96%</td><td class=num>50%</td></tr>
+<tr data-city="Harrow"><th scope=row>Harrow</th><td class=num>£135</td><td class=num>£86</td><td class=num>£263</td><td class=num>25</td><td class=num>80%</td><td class=num>20%</td></tr>
+<tr data-city="Orpington"><th scope=row>Orpington</th><td class=num>£104</td><td class=num>£61</td><td class=num>£200</td><td class=num>24</td><td class=num>96%</td><td class=num>17%</td></tr>
+<tr data-city="Dartford"><th scope=row>Dartford</th><td class=num>£144</td><td class=num>£55</td><td class=num>£316</td><td class=num>21</td><td class=num>100%</td><td class=num>10%</td></tr>
+<tr data-city="Edgware"><th scope=row>Edgware</th><td class=num>£135</td><td class=num>£91</td><td class=num>£261</td><td class=num>17</td><td class=num>88%</td><td class=num>29%</td></tr>
+<tr data-city="Feltham"><th scope=row>Feltham</th><td class=num>£139</td><td class=num>£78</td><td class=num>£583</td><td class=num>17</td><td class=num>82%</td><td class=num>35%</td></tr>
+<tr data-city="Slough"><th scope=row>Slough</th><td class=num>£129</td><td class=num>£81</td><td class=num>£262</td><td class=num>17</td><td class=num>53%</td><td class=num>29%</td></tr>
+<tr data-city="Uxbridge"><th scope=row>Uxbridge</th><td class=num>£124</td><td class=num>£66</td><td class=num>£329</td><td class=num>16</td><td class=num>75%</td><td class=num>19%</td></tr>
+<tr data-city="Letchworth"><th scope=row>Letchworth</th><td class=num>£92</td><td class=num>£79</td><td class=num>£95</td><td class=num>16</td><td class=num>100%</td><td class=num>0%</td></tr>
+<tr data-city="Colchester"><th scope=row>Colchester</th><td class=num>£110</td><td class=num>£40</td><td class=num>£197</td><td class=num>16</td><td class=num>81%</td><td class=num>25%</td></tr>
+<tr data-city="Chelmsford"><th scope=row>Chelmsford</th><td class=num>£117</td><td class=num>£73</td><td class=num>£332</td><td class=num>16</td><td class=num>94%</td><td class=num>44%</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="change">
+  <div class="sec"><span>03</span><h2>How parking prices have changed, 2021 to 2026</h2></div>
+  <p class="ex"><b>Example figures.</b> Stashbee’s price history is not in this prototype. The 2026 column is real. The figures for 2021 to 2025 are made up to show how this section would work, and would be replaced with Stashbee’s own booking data.</p>
+  <div class="chart"><svg viewBox="0 0 640 220" role="img" aria-label="Example: average monthly parking price, 2021 to 2026"><polyline fill="none" stroke="#1c1e4f" stroke-width="2" points="50,146 162,128 274,107 386,89 498,67 610,42"/><circle cx="50" cy="146" r="4" fill="#1c1e4f"/><text x="50" y="134" text-anchor="middle" class="cv">£96</text><text x="50" y="208" text-anchor="middle" class="cy">2021</text><circle cx="162" cy="128" r="4" fill="#1c1e4f"/><text x="162" y="116" text-anchor="middle" class="cv">£101</text><text x="162" y="208" text-anchor="middle" class="cy">2022</text><circle cx="274" cy="107" r="4" fill="#1c1e4f"/><text x="274" y="95" text-anchor="middle" class="cv">£107</text><text x="274" y="208" text-anchor="middle" class="cy">2023</text><circle cx="386" cy="89" r="4" fill="#1c1e4f"/><text x="386" y="77" text-anchor="middle" class="cv">£112</text><text x="386" y="208" text-anchor="middle" class="cy">2024</text><circle cx="498" cy="67" r="4" fill="#1c1e4f"/><text x="498" y="55" text-anchor="middle" class="cv">£118</text><text x="498" y="208" text-anchor="middle" class="cy">2025</text><circle cx="610" cy="42" r="4" fill="#d94a28"/><text x="610" y="30" text-anchor="middle" class="cv">£125</text><text x="610" y="208" text-anchor="middle" class="cy">2026</text></svg></div>
+  <h3>Average monthly price by city and year <span class="tag">Example</span></h3>
+  <div class="tw"><table>
+    <caption>Largest example rise first. 2021 to 2025 are example figures. 2026 is from the listings.</caption>
+    <thead><tr><th>City</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th><th class="num">Change</th></tr></thead>
+    <tbody>
+<tr><th scope=row>Average of the cities</th><td class=num>£96</td><td class=num>£101</td><td class=num>£107</td><td class=num>£112</td><td class=num>£118</td><td class=num>£125</td><td class=num>+30%</td></tr>
+<tr><th scope=row>Edinburgh</th><td class=num>£131</td><td class=num>£141</td><td class=num>£152</td><td class=num>£164</td><td class=num>£177</td><td class=num>£191</td><td class=num>+46%</td></tr>
+<tr><th scope=row>Plymouth</th><td class=num>£83</td><td class=num>£89</td><td class=num>£96</td><td class=num>£104</td><td class=num>£112</td><td class=num>£121</td><td class=num>+46%</td></tr>
+<tr><th scope=row>Glasgow</th><td class=num>£112</td><td class=num>£121</td><td class=num>£130</td><td class=num>£140</td><td class=num>£151</td><td class=num>£162</td><td class=num>+45%</td></tr>
+<tr><th scope=row>Birmingham</th><td class=num>£74</td><td class=num>£80</td><td class=num>£86</td><td class=num>£92</td><td class=num>£99</td><td class=num>£107</td><td class=num>+45%</td></tr>
+<tr><th scope=row>Coventry</th><td class=num>£52</td><td class=num>£56</td><td class=num>£61</td><td class=num>£65</td><td class=num>£70</td><td class=num>£75</td><td class=num>+44%</td></tr>
+<tr><th scope=row>Swindon</th><td class=num>£72</td><td class=num>£77</td><td class=num>£82</td><td class=num>£88</td><td class=num>£94</td><td class=num>£101</td><td class=num>+40%</td></tr>
+<tr><th scope=row>Wolverhampton</th><td class=num>£48</td><td class=num>£51</td><td class=num>£54</td><td class=num>£58</td><td class=num>£62</td><td class=num>£66</td><td class=num>+38%</td></tr>
+<tr><th scope=row>Nottingham</th><td class=num>£71</td><td class=num>£75</td><td class=num>£80</td><td class=num>£86</td><td class=num>£91</td><td class=num>£97</td><td class=num>+37%</td></tr>
+<tr><th scope=row>Sheffield</th><td class=num>£105</td><td class=num>£112</td><td class=num>£119</td><td class=num>£127</td><td class=num>£135</td><td class=num>£143</td><td class=num>+36%</td></tr>
+<tr><th scope=row>Southampton</th><td class=num>£89</td><td class=num>£95</td><td class=num>£101</td><td class=num>£107</td><td class=num>£114</td><td class=num>£121</td><td class=num>+36%</td></tr>
+<tr><th scope=row>Bradford</th><td class=num>£48</td><td class=num>£51</td><td class=num>£54</td><td class=num>£58</td><td class=num>£61</td><td class=num>£65</td><td class=num>+35%</td></tr>
+<tr><th scope=row>Preston</th><td class=num>£86</td><td class=num>£91</td><td class=num>£96</td><td class=num>£102</td><td class=num>£108</td><td class=num>£115</td><td class=num>+34%</td></tr>
+<tr><th scope=row>Manchester</th><td class=num>£99</td><td class=num>£105</td><td class=num>£111</td><td class=num>£117</td><td class=num>£124</td><td class=num>£131</td><td class=num>+32%</td></tr>
+<tr><th scope=row>Norwich</th><td class=num>£75</td><td class=num>£79</td><td class=num>£84</td><td class=num>£89</td><td class=num>£94</td><td class=num>£99</td><td class=num>+32%</td></tr>
+<tr><th scope=row>Luton</th><td class=num>£107</td><td class=num>£113</td><td class=num>£119</td><td class=num>£126</td><td class=num>£133</td><td class=num>£140</td><td class=num>+31%</td></tr>
+<tr><th scope=row>Northampton</th><td class=num>£105</td><td class=num>£111</td><td class=num>£117</td><td class=num>£124</td><td class=num>£131</td><td class=num>£138</td><td class=num>+31%</td></tr>
+<tr><th scope=row>Portsmouth</th><td class=num>£76</td><td class=num>£81</td><td class=num>£85</td><td class=num>£89</td><td class=num>£94</td><td class=num>£99</td><td class=num>+30%</td></tr>
+<tr><th scope=row>London</th><td class=num>£157</td><td class=num>£165</td><td class=num>£174</td><td class=num>£183</td><td class=num>£193</td><td class=num>£203</td><td class=num>+29%</td></tr>
+<tr><th scope=row>Reading</th><td class=num>£128</td><td class=num>£135</td><td class=num>£142</td><td class=num>£149</td><td class=num>£157</td><td class=num>£165</td><td class=num>+29%</td></tr>
+<tr><th scope=row>Derby</th><td class=num>£51</td><td class=num>£53</td><td class=num>£56</td><td class=num>£59</td><td class=num>£63</td><td class=num>£66</td><td class=num>+29%</td></tr>
+<tr><th scope=row>Brighton</th><td class=num>£170</td><td class=num>£179</td><td class=num>£188</td><td class=num>£197</td><td class=num>£207</td><td class=num>£218</td><td class=num>+28%</td></tr>
+<tr><th scope=row>Liverpool</th><td class=num>£109</td><td class=num>£114</td><td class=num>£120</td><td class=num>£126</td><td class=num>£132</td><td class=num>£139</td><td class=num>+28%</td></tr>
+<tr><th scope=row>Bournemouth</th><td class=num>£94</td><td class=num>£98</td><td class=num>£103</td><td class=num>£109</td><td class=num>£114</td><td class=num>£120</td><td class=num>+28%</td></tr>
+<tr><th scope=row>Oxford</th><td class=num>£93</td><td class=num>£97</td><td class=num>£102</td><td class=num>£106</td><td class=num>£111</td><td class=num>£116</td><td class=num>+25%</td></tr>
+<tr><th scope=row>Cardiff</th><td class=num>£84</td><td class=num>£88</td><td class=num>£92</td><td class=num>£96</td><td class=num>£100</td><td class=num>£105</td><td class=num>+25%</td></tr>
+<tr><th scope=row>Milton Keynes</th><td class=num>£110</td><td class=num>£114</td><td class=num>£120</td><td class=num>£125</td><td class=num>£130</td><td class=num>£136</td><td class=num>+24%</td></tr>
+<tr><th scope=row>Aberdeen</th><td class=num>£87</td><td class=num>£91</td><td class=num>£95</td><td class=num>£99</td><td class=num>£103</td><td class=num>£108</td><td class=num>+24%</td></tr>
+<tr><th scope=row>Bristol</th><td class=num>£103</td><td class=num>£107</td><td class=num>£111</td><td class=num>£116</td><td class=num>£120</td><td class=num>£125</td><td class=num>+21%</td></tr>
+<tr><th scope=row>York</th><td class=num>£115</td><td class=num>£119</td><td class=num>£123</td><td class=num>£128</td><td class=num>£133</td><td class=num>£138</td><td class=num>+20%</td></tr>
+<tr><th scope=row>Peterborough</th><td class=num>£109</td><td class=num>£112</td><td class=num>£116</td><td class=num>£120</td><td class=num>£125</td><td class=num>£129</td><td class=num>+18%</td></tr>
+<tr><th scope=row>Newcastle</th><td class=num>£97</td><td class=num>£101</td><td class=num>£104</td><td class=num>£107</td><td class=num>£110</td><td class=num>£114</td><td class=num>+18%</td></tr>
+<tr><th scope=row>Leicester</th><td class=num>£85</td><td class=num>£88</td><td class=num>£91</td><td class=num>£94</td><td class=num>£97</td><td class=num>£100</td><td class=num>+18%</td></tr>
+<tr><th scope=row>Leeds</th><td class=num>£142</td><td class=num>£147</td><td class=num>£151</td><td class=num>£156</td><td class=num>£161</td><td class=num>£166</td><td class=num>+17%</td></tr>
+<tr><th scope=row>Cambridge</th><td class=num>£105</td><td class=num>£108</td><td class=num>£112</td><td class=num>£115</td><td class=num>£119</td><td class=num>£123</td><td class=num>+17%</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="faqs">
+  <div class="sec"><span>04</span><h2>Parking FAQs</h2></div>
+  <p class="lead">The questions people ask Google most about renting a parking space, answered with the figures above.</p>
+<details open><summary>How much does a monthly parking space cost in the UK?</summary><p>Across 3,234 parking spaces listed on Stashbee on 15 December 2026, the average price was £148 a month. Among the 34 largest cities with at least 5 spaces listed, Brighton was the most expensive at £218 a month and Bradford the cheapest at £65.</p></details>
+<details><summary>How much should I rent my parking space for a month?</summary><p>Start from what similar spaces near you charge. In London the average listed price is £203 a month, with spaces from £50. Outside London, city averages run from £65 in Bradford to £218 in Brighton. A covered or gated space, CCTV and access at any time support a higher price.</p></details>
+<details><summary>Where is monthly parking cheapest and most expensive?</summary><p>Of the cities in this guide, the five most expensive are Brighton (£218), London (£203), Edinburgh (£191), Leeds (£166), Reading (£165). The five cheapest are Bradford (£65), Wolverhampton (£66), Derby (£66), Coventry (£75), Nottingham (£97). All figures are average monthly prices.</p></details>
+<details><summary>What&#x27;s the best long-term parking?</summary><p>For a month or more, a space rented by the month usually costs less than paying by the day. Look at three things: whether you can get in at any time, how secure it is, and how close it is to where you need to be. Of the spaces counted here, 88% offer access at any time and 31% have CCTV.</p></details>
+<details><summary>Can I buy season parking for 1 month?</summary><p>Yes. Spaces on Stashbee are rented by the month, so one month is the shortest long-term booking. Some hosts also offer hourly booking.</p></details>
+<details><summary>Is it legal to rent out your parking space or driveway?</summary><p>In most cases yes, if you own the space or your lease allows it. Check your lease, your mortgage terms and your home insurance first, and note that the income may need to be declared for tax. This answer is general information and is to be checked by an editor before it is published.</p></details>
+</section>
+
+<footer>
+  <p><b>About the data.</b> Prices are the monthly prices of parking spaces listed on stashbee.com on 15 December 2026, counted once each, under the city the listing names. A city is shown when at least 5 spaces were listed. Averages are simple averages of the listed prices, so a few expensive spaces raise a city’s figure.</p>
+  <p>Figures for 2021 to 2025 are examples. This page is a prototype and is not published by Stashbee.</p>
+  <p><a href="#top">Back to the top ↑</a></p>
+</footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const D = {"cities":[{"city":"Brighton","n":7,"avg":218,"low":83,"high":369,"lat":50.8262,"lng":-0.1243,"cctv":57,"anytime":100,"garage":1,"ex":[170,179,188,197,207,218],"ex_change":28},{"city":"London","n":835,"avg":203,"low":50,"high":3595,"lat":51.5114,"lng":-0.0926,"cctv":37,"anytime":91,"garage":155,"ex":[157,165,174,183,193,203],"ex_change":29},{"city":"Edinburgh","n":7,"avg":191,"low":60,"high":370,"lat":55.9339,"lng":-3.1854,"cctv":43,"anytime":86,"garage":0,"ex":[131,141,152,164,177,191],"ex_change":46},{"city":"Leeds","n":10,"avg":166,"low":40,"high":320,"lat":53.7834,"lng":-1.5499,"cctv":70,"anytime":80,"garage":0,"ex":[142,147,151,156,161,166],"ex_change":17},{"city":"Reading","n":31,"avg":165,"low":58,"high":1316,"lat":51.4492,"lng":-0.9872,"cctv":52,"anytime":84,"garage":4,"ex":[128,135,142,149,157,165],"ex_change":29},{"city":"Glasgow","n":15,"avg":162,"low":40,"high":330,"lat":55.8377,"lng":-4.2503,"cctv":60,"anytime":100,"garage":0,"ex":[112,121,130,140,151,162],"ex_change":45},{"city":"Sheffield","n":18,"avg":143,"low":40,"high":279,"lat":53.3848,"lng":-1.4587,"cctv":56,"anytime":72,"garage":1,"ex":[105,112,119,127,135,143],"ex_change":36},{"city":"Luton","n":33,"avg":140,"low":40,"high":431,"lat":51.8939,"lng":-0.4182,"cctv":30,"anytime":94,"garage":3,"ex":[107,113,119,126,133,140],"ex_change":31},{"city":"Liverpool","n":20,"avg":139,"low":40,"high":290,"lat":53.398,"lng":-2.9258,"cctv":55,"anytime":85,"garage":0,"ex":[109,114,120,126,132,139],"ex_change":28},{"city":"York","n":11,"avg":138,"low":66,"high":264,"lat":53.9656,"lng":-1.091,"cctv":27,"anytime":73,"garage":0,"ex":[115,119,123,128,133,138],"ex_change":20},{"city":"Northampton","n":10,"avg":138,"low":55,"high":332,"lat":52.2424,"lng":-0.9074,"cctv":30,"anytime":100,"garage":3,"ex":[105,111,117,124,131,138],"ex_change":31},{"city":"Milton Keynes","n":18,"avg":136,"low":40,"high":711,"lat":52.0218,"lng":-0.7648,"cctv":28,"anytime":89,"garage":1,"ex":[110,114,120,125,130,136],"ex_change":24},{"city":"Manchester","n":68,"avg":131,"low":40,"high":474,"lat":53.4485,"lng":-2.2531,"cctv":46,"anytime":93,"garage":2,"ex":[99,105,111,117,124,131],"ex_change":32},{"city":"Peterborough","n":17,"avg":129,"low":55,"high":329,"lat":52.576,"lng":-0.2485,"cctv":35,"anytime":76,"garage":2,"ex":[109,112,116,120,125,129],"ex_change":18},{"city":"Bristol","n":51,"avg":125,"low":40,"high":331,"lat":51.4754,"lng":-2.5587,"cctv":14,"anytime":88,"garage":21,"ex":[103,107,111,116,120,125],"ex_change":21},{"city":"Cambridge","n":17,"avg":123,"low":50,"high":237,"lat":52.212,"lng":0.1254,"cctv":29,"anytime":82,"garage":1,"ex":[105,108,112,115,119,123],"ex_change":17},{"city":"Southampton","n":30,"avg":121,"low":76,"high":397,"lat":50.9233,"lng":-1.3977,"cctv":37,"anytime":90,"garage":4,"ex":[89,95,101,107,114,121],"ex_change":36},{"city":"Plymouth","n":6,"avg":121,"low":40,"high":289,"lat":50.3891,"lng":-4.1395,"cctv":0,"anytime":83,"garage":1,"ex":[83,89,96,104,112,121],"ex_change":46},{"city":"Bournemouth","n":16,"avg":120,"low":53,"high":263,"lat":50.7457,"lng":-1.87,"cctv":19,"anytime":81,"garage":0,"ex":[94,98,103,109,114,120],"ex_change":28},{"city":"Oxford","n":12,"avg":116,"low":40,"high":184,"lat":51.7415,"lng":-1.2407,"cctv":42,"anytime":83,"garage":0,"ex":[93,97,102,106,111,116],"ex_change":25},{"city":"Preston","n":15,"avg":115,"low":20,"high":395,"lat":53.7931,"lng":-2.709,"cctv":33,"anytime":93,"garage":2,"ex":[86,91,96,102,108,115],"ex_change":34},{"city":"Newcastle","n":15,"avg":114,"low":50,"high":197,"lat":54.5985,"lng":-1.7419,"cctv":40,"anytime":100,"garage":4,"ex":[97,101,104,107,110,114],"ex_change":18},{"city":"Aberdeen","n":11,"avg":108,"low":39,"high":198,"lat":57.1448,"lng":-2.1188,"cctv":27,"anytime":91,"garage":1,"ex":[87,91,95,99,103,108],"ex_change":24},{"city":"Birmingham","n":61,"avg":107,"low":50,"high":267,"lat":52.4798,"lng":-1.8452,"cctv":46,"anytime":92,"garage":4,"ex":[74,80,86,92,99,107],"ex_change":45},{"city":"Cardiff","n":9,"avg":105,"low":40,"high":332,"lat":51.5013,"lng":-3.2102,"cctv":22,"anytime":56,"garage":0,"ex":[84,88,92,96,100,105],"ex_change":25},{"city":"Swindon","n":9,"avg":101,"low":40,"high":197,"lat":51.5658,"lng":-1.7808,"cctv":33,"anytime":89,"garage":1,"ex":[72,77,82,88,94,101],"ex_change":40},{"city":"Leicester","n":9,"avg":100,"low":40,"high":285,"lat":52.6102,"lng":-1.1185,"cctv":67,"anytime":100,"garage":0,"ex":[85,88,91,94,97,100],"ex_change":18},{"city":"Portsmouth","n":5,"avg":99,"low":79,"high":125,"lat":50.8392,"lng":-1.0499,"cctv":20,"anytime":80,"garage":1,"ex":[76,81,85,89,94,99],"ex_change":30},{"city":"Norwich","n":10,"avg":99,"low":20,"high":184,"lat":52.6452,"lng":1.2812,"cctv":10,"anytime":80,"garage":0,"ex":[75,79,84,89,94,99],"ex_change":32},{"city":"Nottingham","n":30,"avg":97,"low":40,"high":211,"lat":52.9634,"lng":-1.1637,"cctv":37,"anytime":83,"garage":3,"ex":[71,75,80,86,91,97],"ex_change":37},{"city":"Coventry","n":12,"avg":75,"low":54,"high":108,"lat":52.4178,"lng":-1.5148,"cctv":0,"anytime":100,"garage":3,"ex":[52,56,61,65,70,75],"ex_change":44},{"city":"Derby","n":12,"avg":66,"low":25,"high":132,"lat":52.9111,"lng":-1.4715,"cctv":8,"anytime":75,"garage":0,"ex":[51,53,56,59,63,66],"ex_change":29},{"city":"Wolverhampton","n":6,"avg":66,"low":40,"high":127,"lat":52.5781,"lng":-2.1377,"cctv":17,"anytime":83,"garage":0,"ex":[48,51,54,58,62,66],"ex_change":38},{"city":"Bradford","n":5,"avg":65,"low":40,"high":81,"lat":53.8025,"lng":-1.7741,"cctv":60,"anytime":100,"garage":0,"ex":[48,51,54,58,61,65],"ex_change":35}],"years":[2021,2022,2023,2024,2025,2026]}, C = D.cities, YEARS = D.years, $ = s => document.querySelector(s), gbp = v => '£' + Math.round(v).toLocaleString('en-GB');
+const S = {mode: 'price', yi: 5, city: 'London'};
+const RAMP = ['#c9cbe6', '#9a9dcc', '#6b6fb0', '#3f4389', '#1c1e4f'];
+const val = c => S.mode === 'price' ? c.ex[S.yi] : (c.ex[S.yi] / c.ex[0] - 1) * 100;
+const fmt = v => S.mode === 'price' ? gbp(v) : '+' + Math.round(v) + '%';
+function bands() { const all = C.flatMap(c => S.mode === 'price' ? c.ex : c.ex.map(v => (v / c.ex[0] - 1) * 100)); const lo = Math.min(...all), hi = Math.max(...all); return [0, 1, 2, 3, 4].map(i => lo + (hi - lo) * i / 5).concat(hi); }
+function colour(v) { const b = bands(); let i = 0; while (i < 4 && v >= b[i + 1]) i++; return RAMP[i]; }
+let map, marks = {};
+function drawMap() {
+  if (!window.L) { $('#map').innerHTML = '<p style="padding:20px">The map could not load. The same figures are in the tables below.</p>'; return; }
+  if (!map) {
+    map = L.map('map', {scrollWheelZoom: false, minZoom: 5, maxZoom: 10}).setView([54.3, -3.2], 6);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 10}).addTo(map);
+    map.fitBounds(C.map(c => [c.lat, c.lng]), {padding: [30, 30]});
+    [...C].sort((a, b) => b.n - a.n).forEach(c => { marks[c.city] = L.circleMarker([c.lat, c.lng], {weight: 2, color: '#fffaf8', fillOpacity: .92}).addTo(map).on('click', () => pick(c.city)); });
+  }
+  C.forEach(c => { const m = marks[c.city], on = c.city === S.city; m.setRadius(7 + Math.sqrt(c.n) * 1.15); m.setStyle({fillColor: colour(val(c)), color: on ? '#d94a28' : '#fffaf8', weight: on ? 4 : 2});
+    m.bindTooltip(`<b>${c.city}</b> ${fmt(val(c))}${S.mode === 'price' ? ' a month' : ''}`, {direction: 'top'}); if (on) m.bringToFront(); });
+}
+function drawSide() {
+  const c = C.find(x => x.city === S.city), ex = S.yi < 5;
+  const w = 300, h = 70, mx = Math.max(...c.ex), mn = Math.min(...c.ex) * .9, x = i => 6 + i * (w - 12) / 5, y = v => 8 + (1 - (v - mn) / (mx - mn || 1)) * (h - 20);
+  $('#sel').innerHTML = `<h3>${c.city}</h3><p class="big">${gbp(c.ex[S.yi])} <small>average a month, ${YEARS[S.yi]}${ex ? ' <span class="tag">Example</span>' : ''}</small></p>
+  <div class="kv"><div><b>${gbp(c.low)} to ${gbp(c.high)}</b>Lowest to highest, 2026</div><div><b>${c.n.toLocaleString('en-GB')}</b>Spaces listed</div><div><b>${c.anytime}%</b>Access at any time</div><div><b>${c.cctv}%</b>With CCTV</div></div>
+  <div class="spark"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Example price by year for ${c.city}"><polyline fill="none" stroke="#1c1e4f" stroke-width="2" points="${c.ex.map((v, i) => x(i).toFixed(0) + ',' + y(v).toFixed(0)).join(' ')}"/>${c.ex.map((v, i) => `<circle cx="${x(i).toFixed(0)}" cy="${y(v).toFixed(0)}" r="${i === S.yi ? 5 : 3}" fill="${i === S.yi ? '#d94a28' : '#1c1e4f'}"/>`).join('')}</svg><p>2021 to 2026. Up ${c.ex_change}% in the example figures. Only 2026 is real.</p></div>`;
+  const order = [...C].sort((a, b) => val(b) - val(a));
+  $('#rank').innerHTML = order.map((x, i) => `<li><button data-c="${x.city}" ${x.city === S.city ? 'aria-current="true"' : ''}><i>${i + 1}</i><span>${x.city}</span><b>${fmt(val(x))}</b></button></li>`).join('');
+  const b = bands(); $('#legend').innerHTML = RAMP.map((col, i) => `<span><i style="background:${col}"></i>${fmt(b[i])} to ${fmt(b[i + 1])}</span>`).join('') + `<span>${S.mode === 'price' ? 'Average monthly price' : 'Example change, 2021 to the year chosen'}</span>`;
+  document.querySelectorAll('#citytable tbody tr').forEach(r => r.classList.toggle('on', r.dataset.city === S.city));
+}
+function draw() { $('#yearout').textContent = YEARS[S.yi]; $('#yeartag').hidden = S.yi === 5 && S.mode === 'price'; $('#m-price').setAttribute('aria-pressed', S.mode === 'price'); $('#m-change').setAttribute('aria-pressed', S.mode === 'change'); drawMap(); drawSide(); }
+function pick(city) { S.city = city; draw(); }
+$('#rank').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.c); const c = C.find(x => x.city === b.dataset.c); if (map) map.panTo([c.lat, c.lng]); } });
+$('#m-price').onclick = () => { S.mode = 'price'; draw(); }; $('#m-change').onclick = () => { S.mode = 'change'; if (S.yi === 0) { S.yi = 5; $('#year').value = 2026; } draw(); };
+$('#year').oninput = e => { S.yi = +e.target.value - 2021; draw(); };
+// sortable city table
+document.querySelectorAll('#citytable thead button').forEach(btn => btn.onclick = () => {
+  const th = btn.closest('th'), k = btn.dataset.k, asc = th.getAttribute('aria-sort') === 'descending'; document.querySelectorAll('#citytable thead th').forEach(t => t.removeAttribute('aria-sort')); th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+  const tb = $('#citytable tbody'), rows = [...tb.rows], by = r => { const c = C.find(x => x.city === r.dataset.city); return c[k]; };
+  rows.sort((a, b) => (k === 'city' ? String(by(a)).localeCompare(by(b)) : by(a) - by(b)) * (asc ? 1 : -1)).forEach((r, i) => { r.cells[0].textContent = i + 1; tb.appendChild(r); });
+});
+document.querySelectorAll('#citytable tbody tr').forEach(r => r.addEventListener('click', () => { pick(r.dataset.city); }));
+draw();
+</script>
+</body>
+</html>
