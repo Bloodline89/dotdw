@@ -200,6 +200,28 @@ body:has(.is-nostock) .answer,body:has(.is-nostock) .bytable,body:has(.is-nostoc
 .also a{text-underline-offset:3px;text-decoration-color:var(--line-strong)}
 .also a:hover{text-decoration-color:currentColor}
 .also div+div ul{columns:1}
+.also{padding-bottom:34px}
+.guides{border-top:1px solid var(--line);padding:34px 0 64px}
+.guides .ghead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.guides .gk{font:500 12px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--coral-deep,#c23d1c);margin:0}
+.guides h2{font:600 24px/1.2 var(--display,Outfit,sans-serif);margin:8px 0 0}
+.guides .gnav{display:flex;gap:8px;flex:none}
+.guides .gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong,rgba(28,30,79,.3));background:var(--paper,#fff);color:var(--ink,#1c1e4f);font-size:20px;line-height:1;cursor:pointer}
+.guides .gnav button:hover{background:var(--ink,#1c1e4f);color:#fff}
+.guides .gnav button:disabled{opacity:.35;cursor:default;background:var(--paper,#fff);color:var(--ink,#1c1e4f)}
+.guides .gtrack{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.guides .gcard{scroll-snap-align:start;min-width:0}
+.guides .gcard a{display:block;text-decoration:none;color:var(--ink,#1c1e4f);height:100%}
+.guides .gimg{display:flex;align-items:end;aspect-ratio:3/2;border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.guides .gimg i{font:500 11px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:rgba(255,255,255,.75)}
+.guides .gt{font:500 11.5px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--coral-deep,#c23d1c)}
+.guides b{font:500 18px/1.3 var(--display,Outfit,sans-serif);display:block}
+.guides em{font-style:normal;font-size:15px;line-height:1.45;color:var(--soft,#4f5178);display:block;margin-top:6px}
+.guides u{display:inline-block;margin-top:10px;font-size:15px;font-weight:500;text-underline-offset:3px;color:var(--ink,#1c1e4f)}
+.guides .gcard a:hover b{text-decoration:underline;text-underline-offset:3px}
+.guides .by{margin-top:18px;font-size:14px;color:var(--soft,#4f5178)}
+@media(max-width:1000px){.guides .gtrack{grid-auto-columns:calc((100% - 20px)/2)}}
+@media(max-width:600px){.guides .gtrack{grid-auto-columns:82%}.guides .gnav{display:none}}
 
 @media (min-width:1024px){
   .results{grid-template-columns:minmax(0,1fr) minmax(360px,38%)}
@@ -604,7 +626,7 @@ body:has(.is-nostock) .answer,body:has(.is-nostock) .bytable,body:has(.is-nostoc
 
   <section class="bytable note" aria-labelledby="ln">
     <h2 id="ln">Good to know in London</h2>
-    <p class="by">Written by the Stashbee team. This block is written and edited by a person, and it is left off a page that has nothing local to say.</p>
+    <p class="by">Written by the Stashbee team. This block is written by a human editor, and it is left off a page that has nothing local to say.</p>
     <blockquote>The Congestion Charge Zone covers a small area in Central London, roughly bounded by Vauxhall, Marylebone Road, Tower Bridge and Elephant &amp; Castle, while the ULEZ now extends to all 32 London boroughs.</blockquote>
     <p class="by">Example sentence taken from Stashbee’s current London page.</p>
   </section>
@@ -612,6 +634,12 @@ body:has(.is-nostock) .answer,body:has(.is-nostock) .bytable,body:has(.is-nostoc
   <section class="also" aria-label="More places to look">
     <div><h2>Garages near London</h2><ul><li><a href="https://stashbee.com/storage/lockup-garages/south-london/sutton">Garages in Sutton</a></li><li><a href="https://stashbee.com/storage/lockup-garages/south-london/croydon">Garages in Croydon</a></li><li><a href="https://stashbee.com/storage/lockup-garages/east-london/barking-and-dagenham">Garages in Barking and Dagenham</a></li><li><a href="https://stashbee.com/storage/lockup-garages/south-london/bromley">Garages in Bromley</a></li><li><a href="https://stashbee.com/storage/lockup-garages/south-london/kingston-upon-thames">Garages in Kingston upon Thames</a></li><li><a href="https://stashbee.com/storage/lockup-garages/north-london/barnet">Garages in Barnet</a></li><li><a href="https://stashbee.com/storage/lockup-garages/central-london/islington">Garages in Islington</a></li><li><a href="https://stashbee.com/storage/lockup-garages/east-london/hackney">Garages in Hackney</a></li></ul></div>
     <div><h2>Also in London</h2><ul><li><a href="https://stashbee.com/parking-spaces/london">Parking spaces in London</a></li><li><a href="https://stashbee.com/self-storage/london">Self storage in London</a></li></ul></div>
+  </section>
+
+  <section class="guides" aria-labelledby="gd">
+    <div class="ghead"><div><p class="gk">Guides</p><h2 id="gd">Guides to renting a garage</h2></div><div class="gnav"><button type="button" id="gprev" aria-label="Earlier guides">&#8592;</button><button type="button" id="gnext" aria-label="More guides">&#8594;</button></div></div>
+    <ul class="gtrack" id="gtrack"><li class="gcard"><a href="#gd"><span class="gimg" style="background:#1c1e4f" role="img" aria-label="Image for the guide"><i>Guide image</i></span><span class="gt">Start here</span><b>Renting a garage, the complete guide</b><em>Costs, sizes, contracts and insurance in one place.</em><u>Read the guide</u></a></li><li class="gcard"><a href="#gd"><span class="gimg" style="background:#2c50cf" role="img" aria-label="Image for the guide"><i>Guide image</i></span><span class="gt">London guide</span><b>Renting a garage in London</b><em>Prices by area, council garages and where the spaces are.</em><u>Read the guide</u></a></li><li class="gcard"><a href="#gd"><span class="gimg" style="background:#c23d1c" role="img" aria-label="Image for the guide"><i>Guide image</i></span><span class="gt">Costs</span><b>What a garage costs to rent, by city</b><em>Monthly rents from live listings, city by city.</em><u>Read the guide</u></a></li><li class="gcard"><a href="#gd"><span class="gimg" style="background:#4f5178" role="img" aria-label="Image for the guide"><i>Guide image</i></span><span class="gt">Sizes</span><b>Garage sizes, and whether your car fits</b><em>Door widths and lengths against common cars.</em><u>Read the guide</u></a></li><li class="gcard"><a href="#gd"><span class="gimg" style="background:#5381ff" role="img" aria-label="Image for the guide"><i>Guide image</i></span><span class="gt">Council or private</span><b>Council and private garages compared</b><em>Rents, waiting lists and who can apply.</em><u>Read the guide</u></a></li><li class="gcard"><a href="#gd"><span class="gimg" style="background:#2a2d68" role="img" aria-label="Image for the guide"><i>Guide image</i></span><span class="gt">Insurance</span><b>Garage insurance</b><em>What a host’s cover and your own cover include.</em><u>Read the guide</u></a></li><li class="gcard"><a href="#gd"><span class="gimg" style="background:#8a4a3a" role="img" aria-label="Image for the guide"><i>Guide image</i></span><span class="gt">Uses</span><b>What you can use a rented garage for</b><em>Storage, a car, a workshop, and what contracts rule out.</em><u>Read the guide</u></a></li><li class="gcard"><a href="#gd"><span class="gimg" style="background:#3d5a80" role="img" aria-label="Image for the guide"><i>Guide image</i></span><span class="gt">Security</span><b>Keeping a garage dry and secure</b><em>Damp, locks and what to check before you sign.</em><u>Read the guide</u></a></li></ul>
+    <p class="by">The guides shown are proposed and are not published yet, so these links do not open a page, and the images are placeholders. Four guides show at a time, from up to ten. Sticky guides come first, then the rest by date. All of them are links in the HTML the server sends.</p>
   </section>
 </main>
 
@@ -752,5 +780,6 @@ body:has(.is-nostock) .answer,body:has(.is-nostock) .bytable,body:has(.is-nostoc
   });
 })();
 </script>
+<script>(function(){var t=document.getElementById("gtrack"),p=document.getElementById("gprev"),n=document.getElementById("gnext");if(!t)return;function st(){p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-4}p.onclick=function(){t.scrollBy({left:-t.clientWidth,behavior:"smooth"})};n.onclick=function(){t.scrollBy({left:t.clientWidth,behavior:"smooth"})};t.addEventListener("scroll",st);window.addEventListener("resize",st);st()})();</script>
 </body>
 </html>
